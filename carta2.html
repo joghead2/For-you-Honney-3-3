@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta 2</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Courier New", monospace; /* estilo terminal */
+      color: white;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Video de fondo */
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .teleprompter {
+      max-width: 600px;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 22px;
+      line-height: 1.8;
+      border-right: 2px solid white;
+      white-space: pre-line;
+      min-height: 300px;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    .teleprompter {
+      animation: blink 1s infinite step-end alternate;
+    }
+
+    /* Botón final */
+    .next-btn {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background: #e63950;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video de fondo -->
+  <video autoplay muted loop>
+    <source src="istockphoto-1298115995-640_adpp_is.mp4" type="video/mp4">
+  </video>
+
+  <div class="teleprompter" id="teleprompter"></div>
+  <button class="next-btn" id="nextBtn" onclick="location.href='carta3.html'">💌 Ver más</button>
+
+  <script>
+    const lines = [
+      "desde que te conocí supe",
+      "en mi corazón",
+      "que eres esa persona que",
+      "me enamora con su mirada",
+      "que me derrite con sus besos",
+      "que me impulsa a ser mejor",
+      "que admiro mucho porque",
+      "es hermosa",
+      "inteligente",
+      "fuerte",
+      "soy muy afortunado de que",
+      "seas parte de mi vida",
+      "mi niña hermosa te amo",
+      "hoy, mañana y siempre"
+    ];
+
+    const teleprompter = document.getElementById("teleprompter");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let lineIndex = 0;
+    let charIndex = 0;
+
+    function typeLetter() {
+      if (lineIndex < lines.length) {
+        const currentLine = lines[lineIndex];
+
+        if (charIndex < currentLine.length) {
+          teleprompter.innerHTML += currentLine.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeLetter, 70); // velocidad entre letras
+        } else {
+          teleprompter.innerHTML += "\n"; // salto de línea al terminar
+          lineIndex++;
+          charIndex = 0;
+          setTimeout(typeLetter, 400); // pausa antes de la siguiente línea
+        }
+      } else {
+        // Mostrar botón al terminar todo
+        nextBtn.style.display = "inline-block";
+      }
+    }
+
+    // Inicia animación
+    typeLetter();
+  </script>
+</body>
+</html>
